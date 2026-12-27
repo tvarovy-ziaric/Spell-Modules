@@ -92,6 +92,13 @@ class Receipt(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "podpis"):
             fx.validate(self.folder, self.revision)
 
+    @patch.object(fx.shutil, "which", return_value="sdk/build-tools/apksigner.bat")
+    @patch.object(fx, "read", return_value="Signer #1 certificate SHA-256 digest: " + fx.CERT)
+    def test_windows_sdk(self, read, _):
+        self.assertEqual(self.file, fx.validate(self.folder, self.revision))
+        read.assert_called_once_with("java", "-jar", Path("sdk/build-tools/lib/apksigner.jar"),
+                                    "verify", "--print-certs", self.file)
+
     def test_wrong_voice(self):
         for name in fx.VOICE:
             path = self.root / "voice" / name

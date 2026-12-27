@@ -110,8 +110,11 @@ def validate(folder, revision):
             if path == web:
                 check(any(n.endswith(".wasm") and archive.getinfo(n).file_size > 0 for n in names),
                       "Vo WebGL chýba neprázdny súbor WASM.")
-    if shutil.which("apksigner"):
-        cert = read("apksigner", "verify", "--print-certs", apk)
+    signer = shutil.which("apksigner")
+    if signer:
+        # Windows SDK ships a .bat wrapper. Pass the APK path directly to Java.
+        cmd = ["java", "-jar", Path(signer).parent / "lib/apksigner.jar"] if signer.lower().endswith(".bat") else [signer]
+        cert = read(*cmd, "verify", "--print-certs", apk)
         check(re.findall(r"certificate SHA-256 digest: ([0-9a-f]+)", cert) == [CERT], "Neočakávaný podpis APK.")
     return apk
 
