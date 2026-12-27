@@ -1,14 +1,14 @@
 {
   "version": 1,
   "ember": {
-    "color": "#FF651A",
-    "mix": 0,
+    "color": "#995CFF",
+    "mix": 100,
     "glow": 100,
     "trail": 100,
     "swirl": 0,
     "speed": 100,
-    "blastColor": "#FF651A",
-    "blastMix": 0,
+    "blastColor": "#E9D5FF",
+    "blastMix": 100,
     "sparks": 100,
     "turbulence": 100
   },
