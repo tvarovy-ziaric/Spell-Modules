@@ -1,15 +1,15 @@
 {
   "version": 1,
   "ember": {
-    "color": "#FF651A",
-    "mix": 0,
-    "glow": 100,
-    "trail": 100,
+    "color": "#159BFF",
+    "mix": 100,
+    "glow": 110,
+    "trail": 80,
     "swirl": 0,
     "speed": 100,
-    "blastColor": "#FF651A",
-    "blastMix": 0,
-    "sparks": 100,
+    "blastColor": "#87D9FF",
+    "blastMix": 100,
+    "sparks": 80,
     "turbulence": 100
   },
   "rune": {

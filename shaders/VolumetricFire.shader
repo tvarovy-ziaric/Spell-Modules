@@ -112,7 +112,9 @@ Shader "Spell/VolumetricFire"
                 float3 sum = 0;
                 float trans = 1;
                 float surface = travel;
+                // Blue Ember keeps a brighter blue edge, without an extra texture sample.
                 float3 warm = _Tint * _Tint * _Tint;
+                warm.b = max(warm.b, _Tint.b * _Tint.b);
                 // Use a fixed loop bound and one exit path for each iteration. Some
                 // GLES compilers lose the accumulated light with nested continue/break.
                 [loop]
