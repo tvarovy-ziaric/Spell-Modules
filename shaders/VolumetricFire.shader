@@ -113,6 +113,8 @@ Shader "Spell/VolumetricFire"
                 float trans = 1;
                 float surface = travel;
                 float3 warm = _Tint * _Tint * _Tint;
+                // Lift the cyan edge only for cool flames with the existing noise samples.
+                warm.g += .18 * max(0, _Tint.b - _Tint.r);
                 // Use a fixed loop bound and one exit path for each iteration. Some
                 // GLES compilers lose the accumulated light with nested continue/break.
                 [loop]
